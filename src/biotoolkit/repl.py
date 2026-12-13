@@ -1,12 +1,3 @@
-"""Interactive REPL for BioKit.
-
-Entry point: main() (console script ``biotoolkit``).
-
-Security: expressions are parsed with ``ast`` and only a small set of node types
-is evaluated against an explicit REGISTRY of lab functions. The built-in
-``eval``/``exec`` are never used.
-"""
-
 import ast
 import inspect
 import re
@@ -74,7 +65,7 @@ class Repl:
         self.variables = {}
         self.done = False
 
-    # ---- expression evaluation (allowlist only) ----
+    
     def _eval(self, node):
         if isinstance(node, ast.Expression):
             return self._eval(node.body)
@@ -124,7 +115,7 @@ class Repl:
             raise ReplError(f"syntax error: {error.msg}")
         return self._eval(tree)
 
-    # ---- commands ----
+    
     def _help(self, name=None):
         if not name:
             lines = ["Commands:"]
@@ -191,7 +182,7 @@ class Repl:
             return f"Error: {error}"
         except NotImplementedError as error:
             return f"Error: not implemented yet ({error})"
-        except Exception as error:  # keep the loop alive on any algorithm error
+        except Exception as error:  
             return f"Error: {type(error).__name__}: {error}"
 
 
