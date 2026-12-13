@@ -6,15 +6,11 @@ ALPHABET = "ACGT"
 
 
 def hamming(a: str, b: str) -> int:
-    """Return the Hamming distance between a and b (compared over the shorter length)."""
     return sum(x != y for x, y in zip(a, b))
 
 
 def total_distance(w: str, dna: list) -> int:
-    """Return the sum over sequences of the minimum Hamming distance between w and any window.
-
-    Edge cases: sequences shorter than len(w) contribute 0; empty w or empty dna returns 0.
-    """
+    
     l = len(w)
     if l == 0:
         return 0
@@ -23,7 +19,6 @@ def total_distance(w: str, dna: list) -> int:
 
 
 def brute_force_median(dna: list, l: int) -> tuple:
-    """Return (best_word, distance) over all 4**l words. Returns ("", 0) if l <= 0 or dna is empty."""
     if l <= 0 or not dna:
         return "", 0
     best = min(("".join(w) for w in product(ALPHABET, repeat=l)),
@@ -32,10 +27,7 @@ def brute_force_median(dna: list, l: int) -> tuple:
 
 
 def nearest_windows(v: str, dna: list) -> list:
-    """Return, for each sequence, the 1-based start of the window closest to v (first on ties).
-
-    A sequence shorter than len(v) gives 0.
-    """
+    
     l, out = len(v), []
     for s in dna:
         if l == 0 or len(s) < l:
@@ -47,11 +39,7 @@ def nearest_windows(v: str, dna: list) -> list:
 
 
 def median_string_bb(dna: list, l: int) -> tuple:
-    """Branch-and-bound median string. Returns (word, distance, visited_vertices, leaves).
-
-    Edge cases: empty dna, l <= 0, or l longer than the shortest sequence
-    returns ("", 0, 0, 0).
-    """
+    
     if not dna or l <= 0 or any(len(s) < l for s in dna):
         return "", 0, 0, 0
     best = [None, float("inf")]
