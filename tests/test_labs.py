@@ -68,6 +68,14 @@ class TestLab2Ops(unittest.TestCase):
         self.assertEqual(lab2_ops.digest("", "GAATTC", 1), [])
 
 
+    # bonus
+    def test_classify(self):
+            self.assertEqual(lab2_ops.classify("ATGGCTTAA", "ATGGCCTAA"), "Silent")
+            self.assertEqual(lab2_ops.classify("ATGGCTTAA", "ATGGGTTAA"), "Missense")
+            self.assertEqual(lab2_ops.classify("ATGTGGGCCTAA", "ATGTGAGCCTAA"), "Nonsense")
+            self.assertEqual(lab2_ops.classify("ATGGCTTAA", "ATGGCTTA"), "Frameshift")
+    
+
 
 class TestLab3PDPBrute(unittest.TestCase):
     def test_brute_force_pdp(self):
@@ -118,6 +126,12 @@ class TestLab6MotifSearch(unittest.TestCase):
             lab6_motif_search.median_string_bb(dna, 4),
             ("ACGT", 0, 29, 4),
         )
+     
+    #bonuse
+    def test_median_edges(self):
+        self.assertEqual(lab6_motif_search.median_string_bb(["acgt", "acgt"], 4)[0], "ACGT")
+        self.assertEqual(lab6_motif_search.median_string_bb(["AC", "ACGT"], 5), ("", 0, 0, 0))
+    
 
 
 class TestLab7Rearrangements(unittest.TestCase):
@@ -140,5 +154,7 @@ class TestLab7Rearrangements(unittest.TestCase):
 
 
 
+
+   
 if __name__ == "__main__":
     unittest.main()
