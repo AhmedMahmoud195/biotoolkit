@@ -4,8 +4,7 @@ import os
 import sys
 from math import comb
 
-from biotoolkit import lab1_dna, lab2_ops, lab3_pdp_brute, lab4_pdp_bb
-from biotoolkit import lab5_motif_score, lab6_motif_search, lab7_rearrangements
+from biotoolkit import lab1_dna, lab2_ops, lab3_pdp_brute, lab4_pdp_bb, lab5_motif_score, lab6_motif_search, lab7_rearrangements
 
 DNA_LETTERS = set("ACGT")
 MAX_BRUTE_COMBOS = 2_000_000
