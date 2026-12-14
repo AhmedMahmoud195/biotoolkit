@@ -1,15 +1,20 @@
+"""Lab 1: basic DNA sequence operations, FASTA parsing, and GC window analysis."""
+
 COMPLEMENT = {"A": "T", "T": "A", "C": "G", "G": "C"}
 
 
 def complement(seq: str) -> str:
+    """Return the uppercase DNA complement of seq, preserving non-ACGT characters."""
     return "".join(COMPLEMENT.get(c, c) for c in seq.upper())
 
 
 def reverse_complement(seq: str) -> str:
+    """Return the uppercase reverse complement of DNA sequence seq."""
     return complement(seq)[::-1]
 
 
 def gc_content(seq: str) -> float:
+    """Return the fraction of G and C bases in seq (0.0 for empty sequences)."""
     s = seq.upper()
     if not s:
         return 0.0
@@ -18,6 +23,7 @@ def gc_content(seq: str) -> float:
 
 
 def hydrogen_bonds(seq: str) -> int:
+    """Return the total hydrogen bond count (A/T = 2, C/G = 3); ignores non-ACGT characters."""
     total = 0
     for c in seq.upper():
         if c in "AT":
@@ -28,6 +34,7 @@ def hydrogen_bonds(seq: str) -> int:
 
 
 def is_palindromic_site(seq: str) -> bool:
+    """Return True if seq is a non-empty ACGT sequence equal to its reverse complement."""
     s = seq.upper()
     if not s or any(c not in COMPLEMENT for c in s):
         return False
@@ -35,6 +42,7 @@ def is_palindromic_site(seq: str) -> bool:
 
 
 def find_sites(seq: str, site: str) -> list[int]:
+    """Return all 1-based start positions of overlapping occurrences of site in seq."""
     s = seq.upper()
     pat = site.upper()
     if not s or not pat or len(pat) > len(s):
@@ -44,6 +52,10 @@ def find_sites(seq: str, site: str) -> list[int]:
 
 
 def most_gc_rich_window(seq: str, window: int) -> tuple[int, str, float]:
+    """Return (0-based start index, window string, GC fraction) for the most GC-rich window.
+
+    Returns (0, "", 0.0) if seq is empty or window <= 0.
+    """
     s = seq.upper()
     if not s or window <= 0:
         return 0, "", 0.0
@@ -63,8 +75,8 @@ def most_gc_rich_window(seq: str, window: int) -> tuple[int, str, float]:
     return best_idx, best_win, best_gc
 
 
-
-def parse_fasta(text: str) -> dict:
+def parse_fasta(text: str) -> dict[str, str]:
+    """Parse multi-line FASTA text into an ordered dict mapping record names to uppercase sequences."""
     records = {}
     current_name = None
     current_sequence = []
@@ -102,10 +114,9 @@ def parse_fasta(text: str) -> dict:
     return records
 
 
-
 def storage_mb(seq_or_len: str | int, bits_per_base: int = 2) -> float:
+    """Return the storage size in megabytes (decimal, 1e6 bytes) for a sequence or base count."""
     n = len(seq_or_len) if isinstance(seq_or_len, str) else int(seq_or_len)
     if n <= 0 or bits_per_base <= 0:
         return 0.0
     return (n * bits_per_base) / (8 * 1e6)
-

@@ -1,3 +1,5 @@
+"""Lab 2: transcription, translation, mutation classification, PCR, and restriction digest."""
+
 CODON_TABLE = {
     "TTT": "F", "TTC": "F", "TTA": "L", "TTG": "L",
     "CTT": "L", "CTC": "L", "CTA": "L", "CTG": "L",
@@ -19,10 +21,15 @@ CODON_TABLE = {
 
 
 def transcribe(dna: str) -> str:
+    """Transcribe a DNA sequence to uppercase mRNA by replacing T with U."""
     return dna.upper().replace("T", "U")
 
 
 def translate(mrna: str) -> str:
+    """Translate an mRNA or DNA sequence starting at the first AUG/ATG up to the first stop codon.
+
+    Returns "" if no start codon is found; ignores incomplete trailing codons.
+    """
     dna = mrna.upper().replace("U", "T")
     start = dna.find("ATG")
     if start == -1:
@@ -37,6 +44,7 @@ def translate(mrna: str) -> str:
 
 
 def classify(orig: str, mut: str) -> str:
+    """Classify the mutation from orig to mut as Frameshift, Silent, Nonsense, or Missense."""
     orig_u, mut_u = orig.upper(), mut.upper()
     po, pm = translate(orig_u), translate(mut_u)
     if len(orig_u) != len(mut_u) and (len(mut_u) - len(orig_u)) % 3 != 0:
@@ -49,12 +57,14 @@ def classify(orig: str, mut: str) -> str:
 
 
 def pcr_copies(cycles: int, efficiency: float = 1.0) -> float:
+    """Return the number of DNA copies after `cycles` PCR cycles at `efficiency`."""
     if cycles < 0:
         raise ValueError("cycles must be non-negative")
     return float((1.0 + efficiency) ** cycles)
 
 
 def cycles_needed(target: float, efficiency: float = 1.0) -> int:
+    """Return the minimum number of PCR cycles required to reach at least `target` copies."""
     if target <= 1:
         return 0
     if efficiency <= 0:
@@ -66,6 +76,10 @@ def cycles_needed(target: float, efficiency: float = 1.0) -> int:
 
 
 def digest(seq: str, site: str, cut_offset: int = 1) -> list[str]:
+    """Simulate a restriction digest of seq at `site`, cutting at 0-based `cut_offset` inside each site.
+
+    Returns the resulting fragment strings in order ([] for empty seq; [seq] if site is empty or absent).
+    """
     s = seq.upper()
     pat = site.upper()
     if not s:
@@ -89,6 +103,7 @@ def digest(seq: str, site: str, cut_offset: int = 1) -> list[str]:
 
 
 def copy_sequential(s: str, n: int) -> tuple[list[str], int]:
+    """Create 2**n copies of string s sequentially and return (copies, operation_count)."""
     if n < 0:
         raise ValueError("n must be non-negative")
     count = 2 ** n
@@ -96,6 +111,7 @@ def copy_sequential(s: str, n: int) -> tuple[list[str], int]:
 
 
 def copy_doubling(s: str, n: int) -> tuple[list[str], int]:
+    """Create 2**n copies of string s by repeated doubling and return (copies, rounds)."""
     if n < 0:
         raise ValueError("n must be non-negative")
     pool = [s]
